@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f766e">
+  <title>DukaSmart - Mfumo wa Kisasa wa Kusimamia Biashara</title>
+  <link rel="manifest" id="pwaManifest">
+  <style>
+    :root {
+      --kuu: #0f766e;
+      --kuu-kolea: #115e59;
+      --mandhari: #f8fafc;
+      --kadi: #ffffff;
+      --maandishi: #0f172a;
+      --hafifu: #64748b;
+      --mpaka: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--mandhari);
+      color: var(--maandishi);
+      line-height: 1.5;
+    }
+
+    .navbar {
+      background: var(--kadi);
+      border-bottom: 1px solid var(--mpaka);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+
+    .logo-svg {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--kuu), var(--kuu-kolea));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .brand-text h1 { font-size: 20px; font-weight: 800; color: var(--kuu); }
+    .brand-text span { font-size: 11px; color: var(--hafifu); display: block; margin-top: -3px; }
+
+    .nav-actions { display: flex; gap: 8px; align-items: center; }
+
+    .btn-outline {
+      border: 1.5px solid var(--kuu);
+      background: transparent;
+      color: var(--kuu);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--kuu), var(--kuu-kolea));
+      color: #ffffff;
+      padding: 36px 20px 44px;
+      text-align: center;
+    }
+
+    .trial-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h2 { font-size: 26px; max-width: 600px; margin: 0 auto 12px; line-height: 1.25; }
+    .hero p { font-size: 15px; max-width: 540px; margin: 0 auto 20px; opacity: 0.92; }
+
+    .price-banner {
+      background: rgba(0, 0, 0, 0.2);
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .container { max-width: 820px; margin: -24px auto 40px; padding: 0 16px; }
+
+    .section-card {
+      background: var(--kadi);
+      border: 1px solid var(--mpaka);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .section-title { font-size: 18px; font-weight: 700; margin-bottom: 6px; text-align: center; }
+    .section-sub { font-size: 13px; color: var(--hafifu); text-align: center; margin-bottom: 20px; }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .shop-card {
+      border: 2px solid var(--mpaka);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: var(--kadi);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .shop-card:hover {
+      border-color: var(--kuu);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(15, 118, 110, 0.12);
+    }
+
+    .shop-icon { font-size: 28px; margin-bottom: 8px; }
+    .shop-card h3 { font-size: 16px; margin-bottom: 4px; }
+    .shop-card p { font-size: 12px; color: var(--hafifu); margin-bottom: 12px; }
+    .shop-cta { font-size: 12px; font-weight: 700; color: var(--kuu); display: flex; justify-content: space-between; }
+
+    .auth-box { max-width: 440px; margin: 0 auto; }
+
+    .selected-shop-tag {
+      background: #ccfbf1;
+      color: #0f766e;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tabs {
+      display: flex;
+      background: var(--mandhari);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 18px;
+      border: 1px solid var(--mpaka);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--hafifu);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--kadi);
+      color: var(--kuu);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--mpaka);
+      border-radius: 10px;
+      font-size: 15px;
+      outline: none;
+    }
+
+    .form-group input:focus { border-color: var(--kuu); }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px;
+      background: var(--kuu);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; }
+
+    .payment-info {
+      background: #fffbeb;
+      border: 1.5px solid #fde68a;
+      color: #92400e;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      margin-top: 16px;
+    }
+
+    .features-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .feat-item { padding: 12px; border-radius: 10px; background: var(--mandhari); font-size: 13px; }
+
+    .alert {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+      display: none;
+    }
+
+    .alert.ok { background: #dcfce7; color: #166534; display: block; }
+    .alert.err { background: #fee2e2; color: #991b1b; display: block; }
+    .hide { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="brand">
+      <div class="logo-svg">DS</div>
+      <div class="brand-text">
+        <h1>DukaSmart</h1>
+        <span>Zidisha Faida • Dhibiti Stoo</span>
+      </div>
+    </div>
+    <div class="nav-actions">
+      <button class="btn-outline" id="btnInstallApp" style="display:none;" onclick="sakinishaApp()">📲 Weka Simuni</button>
+      <button class="btn-outline" onclick="funguaMojaKwaMojaLogin()">Ingia</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="trial-pill">🎁 SIKU 30 ZA MAJARIBIO BURE KABISA</div>
+    <h2>Acha Kupoteza Pesa Kwenye Madaftari. Simamia Duka Lako Kidijitali!</h2>
+    <p>Rekodi mauzo kwa sekunde, skani bidhaa kwa kamera, dhibiti wizi wa wauzaji, kumbusha wadeni, na tuma ripoti ya kufunga hesabu WhatsApp hata bila intaneti.</p>
+    <div class="price-banner">
+      <span>✅ Siku 30 za Kwanza: BURE</span>
+      <span>💳 Baada ya Majaribio: TSh 6,000/Mwezi (Sawa na TSh 200 tu kwa siku)</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="stepChaguaDuka" class="section-card">
+      <h2 class="section-title">Chagua Aina ya Duka Lako Kuanza</h2>
+      <p class="section-sub">Mfumo utajiweka kiotomatiki na vipimo zaidi ya 200 vinavyoendana na biashara yako</p>
+
+      <div class="shop-grid">
+        <div class="shop-card" onclick="chaguaDuka('nguo', 'Duka la Nguo na Viatu', '👗')">
+          <div>
+            <div class="shop-icon">👗</div>
+            <h3>Duka la Nguo & Viatu</h3>
+            <p>Vipimo vya S, M, L, XL, namba za viatu (36-45), rangi, doti, na punguzo la bei.</p>
+          </div>
+          <div class="shop-cta"><span>Chagua Duka Hili</span><span>→</span></div>
+        </div>
+
+        <div class="shop-card" onclick="chaguaDuka('wakala', 'Wakala wa Fedha & Miamala', '📱')">
+          <div>
+            <div class="shop-icon">📱</div>
+            <h3>Wakala (M-Pesa, Tigo, Benki)</h3>
+            <p>Simamia salio la Float, Cash mkononi, kamisheni, na miamala ya mitandao yote.</p>
+          </div>
+          <div class="shop-cta"><span>Chagua Duka Hili</span><span>→</span></div>
+        </div>
+
+        <div class="shop-card" onclick="chaguaDuka('simu', 'Duka la Simu & Elektroniki', '💻')">
+          <div>
+            <div class="shop-icon">💻</div>
+            <h3>Simu & Vifaa vya Elektroniki</h3>
+            <p>Skani Barcode/IMEI, chaja, kava, TV, spika, waranti, na vipimo vya kiufundi.</p>
+          </div>
+          <div class="shop-cta"><span>Chagua Duka Hili</span><span>→</span></div>
+        </div>
+
+        <div class="shop-card" onclick="chaguaDuka('jumla', 'Duka la Jumla & Rejareja', '📦')">
+          <div>
+            <div class="shop-icon">📦</div>
+            <h3>Maduka ya Jumla</h3>
+            <p>Katoni, gunia, kilo (Kg), lita, kreti, dazeni, pamoja na bei ya jumla na rejareja.</p>
+          </div>
+          <div class="shop-cta"><span>Chagua Duka Hili</span><span>→</span></div>
+        </div>
+
+        <div class="shop-card" onclick="chaguaDuka('vipodozi', 'Duka la Vipodozi & Urembo', '💄')">
+          <div>
+            <div class="shop-icon">💄</div>
+            <h3>Duka la Vipodozi</h3>
+            <p>Mililita (ml), gramu (g), seti, rasta, manukato, losheni, na tahadhari za stoo.</p>
+          </div>
+          <div class="shop-cta"><span>Chagua Duka Hili</span><span>→</span></div>
+        </div>
+
+        <div class="shop-card" onclick="chaguaDuka('vifaa', 'Vifaa vya Ujenzi & Spea', '🛠️')">
+          <div>
+            <div class="shop-icon">🛠️</div>
+            <h3>Vifaa Vingine / Hardware</h3>
+            <p>Mita, futi, bati, mifuko, lita za rangi, vipande, na madeni ya mafundi.</p>
+          </div>
+          <div class="shop-cta"><span>Chagua Duka Hili</span><span>→</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="stepAuth" class="section-card hide">
+      <div class="auth-box">
+        <div class="selected-shop-tag">
+          <span id="labelDukaLililochaguliwa">👗 Duka la Nguo</span>
+          <button type="button" onclick="rudiKuchaguaDuka()" style="background:none; border:none; color:#0f766e; text-decoration:underline; cursor:pointer; font-size:12px;">Badili Duka</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" id="tabRegBtn" onclick="badiliFomuAuth('reg')">Fungua Akaunti (Bure Siku 30)</button>
+          <button class="tab-btn" id="tabLogBtn" onclick="badiliFomuAuth('log')">Ingia Dukani</button>
+        </div>
+
+        <form id="formUsajili">
+          <input type="hidden" id="ainaYaDukaCode" value="nguo">
+          <input type="hidden" id="ainaYaDukaJina" value="Duka la Nguo na Viatu">
+
+          <div class="form-group">
+            <label>Jina la Duka Lako</label>
+            <input type="text" id="regJinaDuka" placeholder="Mfano: Neema Classic Wear" required>
+          </div>
+          <div class="form-group">
+            <label>Jina Lako Kamili (Mmiliki)</label>
+            <input type="text" id="regMmiliki" placeholder="Mfano: Neema Joseph" required>
+          </div>
+          <div class="form-group">
+            <label>Mtaa / Wilaya / Mkoa</label>
+            <input type="text" id="regEneo" placeholder="Mfano: Sinza, Dar es Salaam" required>
+          </div>
+          <div class="form-group">
+            <label>Namba ya Simu (Itatumika Kuingia)</label>
+            <input type="tel" id="regSimu" placeholder="07XXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Kodi ya Mwaliko (Referral Code - Hiari)</label>
+            <input type="text" id="regMwaliko" placeholder="Weka kodi ya rafiki kama unayo">
+          </div>
+          <div class="form-group">
+            <label>Tengeneza Nenosiri (PIN ya herufi/namba 6+)</label>
+            <input type="password" id="regNenosiri" placeholder="Weka nenosiri" minlength="6" required>
+          </div>
+
+          <button type="submit" id="btnSubmitReg" class="btn-primary">Anza Majaribio ya Siku 30 Bure</button>
+        </form>
+
+        <form id="formKuingia" class="hide">
+          <div class="form-group">
+            <label>Namba ya Simu</label>
+            <input type="tel" id="logSimu" placeholder="07XXXXXXXX" required>
+          </div>
+          <div class="form-group">
+            <label>Nenosiri Lako</label>
+            <input type="password" id="logNenosiri" placeholder="Weka nenosiri" required>
+          </div>
+          <button type="submit" id="btnSubmitLog" class="btn-primary">Ingia Kwenye Duka</button>
+        </form>
+
+        <div id="authAlert" class="alert"></div>
+
+        <div class="payment-info">
+          <strong>💳 Utaratibu wa Malipo Baada ya Siku 30:</strong><br>
+          Gharama ni <strong>TSh 6,000 kwa mwezi</strong> (sawa na <strong>TSh 200 tu kwa siku</strong>).<br>
+          Namba ya Malipo: <strong>0603181432</strong><br>
+          Majina: <strong>SEMEN PAUL MAKOYE</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card">
+      <h2 class="section-title">Kila Kitu Unachohitaji Kukuza Biashara</h2>
+      <div class="features-list">
+        <div class="feat-item">📷 <strong>Skani Barcode:</strong> Ingiza na uza bidhaa haraka kwa kamera ya simu.</div>
+        <div class="feat-item">📊 <strong>Funga Hesabu:</strong> Tuma ripoti ya mauzo yote ya siku kwa WhatsApp au SMS.</div>
+        <div class="feat-item">🔔 <strong>Kumbusha Wadeni:</strong> Tuma ujumbe wa ukumbusho wa deni kwa kubonyeza mara moja.</div>
+        <div class="feat-item">📴 <strong>Online & Offline:</strong> Fanya kazi hata bando likikata, data hazipotei.</div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://gstatic.com";
+    import { getFirestore, doc, setDoc, getDoc } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCm3Z1wYoLvIzKV1skLav5caqOYtR7gNdc",
+      authDomain: "firebaseapp.com",
+      projectId: "duka-smart-82370",
+      storageBucket: "duka-smart-82370.firebasestorage.app",
+      messagingSenderId: "3243766466",
+      appId: "1:3243766466:web:3397e11a1bee6d34fe815b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    function simuKuwaEmail(simu) {
+      return `${simu.replace(/\s+/g, '')}@dukasmart.app`;
+    }
+
+    document.getElementById("formUsajili").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitReg");
+      btn.disabled = true;
+      btn.textContent = "Inafungua Akaunti...";
+
+      const simu = document.getElementById("regSimu").value.trim();
+      const duka = document.getElementById("regJinaDuka").value.trim();
+      const mmiliki = document.getElementById("regMmiliki").value.trim();
+      const eneo = document.getElementById("regEneo").value.trim();
+      const nenosiri = document.getElementById("regNenosiri").value;
+      const mwaliko = document.getElementById("regMwaliko").value.trim();
+      const ainaDuka = document.getElementById("ainaYaDukaCode").value;
+      const ainaDukaJina = document.getElementById("ainaYaDukaJina").value;
+
+      const leo = Date.now();
+      const siku30Ms = 30 * 24 * 60 * 60 * 1000;
+      const kodiYangu = "DS-" + simu.slice(-4) + Math.floor(10 + Math.random() * 90);
+
+      try {
+        const email = simuKuwaEmail(simu);
+        const cred = await createUserWithEmailAndPassword(auth, email, nenosiri);
+        const uid = cred.user.uid;
+
+        const akaunti = {
+          uid, simu, duka, mmiliki, eneo,
+          ainaDuka, ainaDukaJina,
+          tareheUsajili: leo,
+          mwishoMajaribio: leo + siku30Ms,
+          amelipia: false,
+          kodiYaMwaliko: kodiYangu,
+          aliyealika: mwaliko || null
+        };
+
+        await setDoc(doc(db, "maduka", uid), akaunti);
+        localStorage.setItem("dukasmart_active_user", JSON.stringify(akaunti));
+
+        onyeshaAuthAlert("Hongera! Akaunti yako ya siku 30 bure iko tayari. Inafungua...", "ok");
+        setTimeout(() => { window.location.href = "dashboard.html"; }, 1000);
+      } catch (error) {
+        btn.disabled = false;
+        btn.textContent = "Anza Majaribio ya Siku 30 Bure";
+        if (error.code === "auth/email-already-in-use") {
+          onyeshaAuthAlert("Namba hii tayari imesajiliwa. Tafadhali bonyeza 'Ingia Dukani'.", "err");
+        } else {
+          onyeshaAuthAlert("Hitilafu: " + error.message, "err");
+        }
+      }
+    });
+
+    document.getElementById("formKuingia").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById("btnSubmitLog");
+      btn.disabled = true;
+      btn.textContent = "Inaingia...";
+
+      const simu = document.getElementById("logSimu").value.trim();
+      const nenosiri = document.getElementById("logNenosiri").value;
+
+      try {
+        const email = simuKuwaEmail(simu);
+        const cred = await signInWithEmailAndPassword(auth, email, nenosiri);
+        const uid = cred.user.uid;
+
+        const snap = await getDoc(doc(db, "maduka", uid));
+        const akaunti = snap.exists() ? snap.data() : {
+          uid, simu, duka: "Duka Langu", mmiliki: "Mmiliki",
+          ainaDuka: "jumla", ainaDukaJina: "Duka la Jumla",
+          mwishoMajaribio: Date.now() + (30 * 24 * 60 * 60 * 1000),
+          amelipia: false, kodiYaMwaliko: "DS-" + simu.slice(-4)
+        };
+
+        localStorage.setItem("dukasmart_active_user", JSON.stringify(akaunti));
+        onyeshaAuthAlert("Karibu tena DukaSmart! Inafungua...", "ok");
+        setTimeout(() => { window.location.href = "dashboard.html"; }, 900);
+      } catch (error) {
+        btn.disabled = false;
+        btn.textContent = "Ingia Kwenye Duka";
+        onyeshaAuthAlert("Namba ya simu au nenosiri si sahihi.", "err");
+      }
+    });
+
+    function onyeshaAuthAlert(msg, hali) {
+      const box = document.getElementById("authAlert");
+      box.textContent = msg;
+      box.className = "alert " + hali;
+    }
+  </script>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    if (localStorage.getItem("dukasmart_active_user")) {
+      window.location.href = "dashboard.html";
+    }
+
+    const svgIcon = [
+      "\x3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'>",
+      "\x3Crect width='100' height='100' rx='20' fill='%230f766e'/>",
+      "\x3Ctext x='50' y='65' font-size='48' font-weight='bold' text-anchor='middle' fill='white'>DS\x3C/text>",
+      "\x3C/svg>"
+    ].join("");
+
+    const manifestData = {
+      name: "DukaSmart POS Tanzania",
+      short_name: "DukaSmart",
+      start_url: "index.html",
+      display: "standalone",
+      background_color: "#f8fafc",
+      theme_color: "#0f766e",
+      icons: [{
+        src: "data:image/svg+xml," + encodeURIComponent(svgIcon),
+        sizes: "192x192",
+        type: "image/svg+xml"
+      }]
+    };
+    const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    document.getElementById('pwaManifest').setAttribute('href', URL.createObjectURL(blob));
+
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btnInstallApp').style.display = 'inline-block';
+    });
+
+    function sakinishaApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        alert("Bonyeza alama ya nukta tatu (⋮) juu kulia kwenye kivinjari chako kisha chagua 'Add to Home screen' au 'Install app'.");
+      }
+    }
+
+    function chaguaDuka(code, jina, icon) {
+      document.getElementById("ainaYaDukaCode").value = code;
+      document.getElementById("ainaYaDukaJina").value = jina;
+      document.getElementById("labelDukaLililochaguliwa").textContent = `${icon} ${jina}`;
+      document.getElementById("stepChaguaDuka").classList.add("hide");
+      document.getElementById("stepAuth").classList.remove("hide");
+      badiliFomuAuth('reg');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function rudiKuchaguaDuka() {
+      document.getElementById("stepAuth").classList.add("hide");
+      document.getElementById("stepChaguaDuka").classList.remove("hide");
+    }
+
+    function funguaMojaKwaMojaLogin() {
+      document.getElementById("stepChaguaDuka").classList.add("hide");
+      document.getElementById("stepAuth").classList.remove("hide");
+      badiliFomuAuth('log');
+    }
+
+    function badiliFomuAuth(aina) {
+      const fReg = document.getElementById("formUsajili");
+      const fLog = document.getElementById("formKuingia");
+      const bReg = document.getElementById("tabRegBtn");
+      const bLog = document.getElementById("tabLogBtn");
+      document.getElementById("authAlert").className = "alert";
+
+      if (aina === 'reg') {
+        fReg.classList.remove("hide");
+        fLog.classList.add("hide");
+        bReg.classList.add("active");
+        bLog.classList.remove("active");
+      } else {
+        fReg.classList.add("hide");
+        fLog.classList.remove("hide");
+        bReg.classList.remove("active");
+        bLog.classList.add("active");
+      }
+    }
+  </script>
+</body>
+</html>
