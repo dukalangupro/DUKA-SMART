@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DukaSmart - Jopo la Admin (Semen Paul Makoye)</title>
+  <style>
+    :root {
+      --kuu: #0f766e;
+      --mandhari: #f1f5f9;
+      --kadi: #ffffff;
+      --maandishi: #0f172a;
+      --hafifu: #64748b;
+      --mpaka: #cbd5e1;
+      --faida: #16a34a;
+      --hatari: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--mandhari); color: var(--maandishi); padding-bottom: 40px; }
+
+    .topbar {
+      background: #0f172a;
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar h1 { font-size: 18px; }
+    .topbar p { font-size: 12px; color: #94a3b8; }
+
+    .container { max-width: 800px; margin: 20px auto; padding: 0 16px; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: var(--kadi);
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--mpaka);
+    }
+    .stat-box span { font-size: 12px; color: var(--hafifu); display: block; margin-bottom: 4px; }
+    .stat-box strong { font-size: 22px; color: var(--kuu); }
+
+    .card {
+      background: var(--kadi);
+      border: 1px solid var(--mpaka);
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .card h2 { font-size: 16px; margin-bottom: 14px; color: var(--kuu); border-bottom: 1px solid var(--mpaka); padding-bottom: 8px; }
+
+    .item-card {
+      border: 1px solid var(--mpaka);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+    }
+    .item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+    .item-top h3 { font-size: 15px; }
+    .item-meta { font-size: 12px; color: var(--hafifu); line-height: 1.5; }
+
+    .badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .badge-paid { background: #dcfce7; color: #166534; }
+    .badge-trial { background: #fef3c7; color: #92400e; }
+
+    .btn-action {
+      border: none;
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+      margin-right: 6px;
+    }
+    .btn-green { background: var(--faida); color: #fff; }
+    .btn-red { background: var(--hatari); color: #fff; }
+    .btn-wa { background: #16a34a; color: #fff; }
+
+    .login-overlay {
+      position: fixed;
+      inset: 0;
+      background: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+      z-index: 500;
+    }
+    .login-box {
+      background: #fff;
+      padding: 26px;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 380px;
+      text-align: center;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 12px;
+      margin: 14px 0;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 15px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 13px;
+      background: var(--kuu);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .hide { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- SKRINI YA ULINZI WA ADMIN -->
+  <div id="adminLoginScreen" class="login-overlay">
+    <form class="login-box" onsubmit="ingiaAdmin(event)">
+      <h2 style="color:#0f766e; margin-bottom:6px;">🔐 DukaSmart Admin</h2>
+      <p style="font-size:13px; color:#64748b;">Ingiza nenosiri la Admin kuona maduka yote, malipo, na maoni ya wateja.</p>
+      <input type="password" id="adminPassInput" placeholder="Weka Nenosiri (Semen2026)" required>
+      <button type="submit">Fungua Jopo la Admin</button>
+    </form>
+  </div>
+
+  <header class="topbar">
+    <div>
+      <h1>DukaSmart Control Center</h1>
+      <p>Admin: Semen Paul Makoye (0603181432)</p>
+    </div>
+    <button onclick="location.reload()" style="background:#334155; color:#fff; border:none; padding:8px 12px; border-radius:8px; font-size:12px; cursor:pointer;">🔄 Onyesha Upya</button>
+  </header>
+
+  <main class="container">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>Jumla ya Maduka</span>
+        <strong id="statTotalShops">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Waliolipia (TSh 6,000)</span>
+        <strong id="statPaidShops" style="color:#16a34a;">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Kwenye Majaribio (Siku 30)</span>
+        <strong id="statTrialShops" style="color:#d97706;">0</strong>
+      </div>
+      <div class="stat-box">
+        <span>Meseji / Sauti za Wateja</span>
+        <strong id="statMessages">0</strong>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🎧 Meseji na Ujumbe wa Sauti Kutoka kwa Wateja</h2>
+      <div id="adminMessagesList">
+        <p style="font-size:13px; color:#64748b;">Inapakia meseji kutoka wingu...</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🏪 Maduka Yote Yaliyosajiliwa</h2>
+      <input type="text" id="searchShopAdmin" placeholder="Tafuta jina la duka, mmiliki au namba ya simu..." oninput="chujaMadukaAdmin()" style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:8px; margin-bottom:14px; font-size:14px;">
+      <div id="adminShopsList">
+        <p style="font-size:13px; color:#64748b;">Inapakia orodha ya maduka...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- SCRIPT YA KAWAIDA YA KUINGIA PAPO HAPO -->
+  <script>
+    const ADMIN_SECRET = "Semen2026";
+    let madukaYote = [];
+
+    function ingiaAdmin(e) {
+      if (e) e.preventDefault();
+      const pass = document.getElementById("adminPassInput").value.trim();
+      if (pass === ADMIN_SECRET) {
+        document.getElementById("adminLoginScreen").classList.add("hide");
+        if (window.anzaKusomaFirebase) {
+          window.anzaKusomaFirebase();
+        }
+      } else {
+        alert("Nenosiri la Admin si sahihi! Jaribu tena.");
+      }
+    }
+
+    function chujaMadukaAdmin() {
+      const q = document.getElementById("searchShopAdmin").value.toLowerCase();
+      const listEl = document.getElementById("adminShopsList");
+
+      const filtered = madukaYote.filter(d =>
+        (d.duka || "").toLowerCase().includes(q) ||
+        (d.mmiliki || "").toLowerCase().includes(q) ||
+        (d.simu || "").includes(q)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<p style="font-size:13px; color:#64748b;">Hakuna duka lililopatikana.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(d => {
+        const simuSafi = (d.simu || "").replace(/^0/, "255");
+        return `
+          <div class="item-card">
+            <div class="item-top">
+              <div>
+                <h3>${d.duka}</h3>
+                <p class="item-meta">
+                  👤 Mmiliki: <strong>${d.mmiliki}</strong> | 📞 ${d.simu}<br>
+                  📍 Eneo: ${d.eneo || '-'} | 🏷️ Aina: ${d.ainaDukaJina || d.ainaDuka || '-'}<br>
+                  ${d.muamalaWaMwisho ? `🧾 Muamala wa Malipo: <strong>${d.muamalaWaMwisho}</strong>` : ''}
+                </p>
+              </div>
+              <span class="badge ${d.amelipia ? 'badge-paid' : 'badge-trial'}">
+                ${d.amelipia ? '✅ Amelipia' : '⏳ Majaribio'}
+              </span>
+            </div>
+            <div>
+              ${!d.amelipia
+                ? `<button class="btn-action btn-green" onclick="badiliHaliYaMalipo('${d.id}', true)">✅ Washa Akaunti (Amelipa 6,000)</button>`
+                : `<button class="btn-action btn-red" onclick="badiliHaliYaMalipo('${d.id}', false)">⛔ Sitisha Akaunti</button>`
+              }
+              <button class="btn-action btn-wa" onclick="window.open('https://wa.me{simuSafi}', '_blank')">💬 WhatsApp</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+  </script>
+
+  <!-- FIREBASE MODULE -->
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import { getFirestore, collection, onSnapshot, doc, updateDoc, query, orderBy } from "https://gstatic.com";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCm3Z1wYoLvIzKV1skLav5caqOYtR7gNdc",
+      authDomain: "firebaseapp.com",
+      projectId: "duka-smart-82370",
+      storageBucket: "duka-smart-82370.firebasestorage.app",
+      messagingSenderId: "3243766466",
+      appId: "1:3243766466:web:3397e11a1bee6d34fe815b"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    window.anzaKusomaFirebase = function() {
+      onSnapshot(collection(db, "maduka"), (snapshot) => {
+        madukaYote = [];
+        let waliolipia = 0;
+        let majaribio = 0;
+
+        snapshot.forEach((docSnap) => {
+          const data = { id: docSnap.id, ...docSnap.data() };
+          madukaYote.push(data);
+          if (data.amelipia) waliolipia++;
+          else majaribio++;
+        });
+
+        document.getElementById("statTotalShops").textContent = madukaYote.length;
+        document.getElementById("statPaidShops").textContent = waliolipia;
+        document.getElementById("statTrialShops").textContent = majaribio;
+        chujaMadukaAdmin();
+      }, (err) => {
+        document.getElementById("adminShopsList").innerHTML = `<p style="color:red; font-size:13px;">Hitilafu ya kusoma data: ${err.message}</p>`;
+      });
+
+      const msgQuery = query(collection(db, "maoni_admin"), orderBy("mudaSort", "desc"));
+      onSnapshot(msgQuery, (snapshot) => {
+        const msgBox = document.getElementById("adminMessagesList");
+        document.getElementById("statMessages").textContent = snapshot.size;
+
+        if (snapshot.empty) {
+          msgBox.innerHTML = '<p style="font-size:13px; color:#64748b;">Hakuna meseji wala sauti zilizotumwa bado.</p>';
+          return;
+        }
+
+        let html = "";
+        snapshot.forEach((docSnap) => {
+          const m = docSnap.data();
+          const simuSafi = (m.simu || "").replace(/^0/, "255");
+          html += `
+            <div class="item-card">
+              <div class="item-top">
+                <h3>🏪 ${m.duka} (${m.mmiliki})</h3>
+                <span style="font-size:11px; color:#64748b;">${new Date(m.muda).toLocaleString('sw-TZ')}</span>
+              </div>
+              <p class="item-meta">📞 Simu: <strong>${m.simu}</strong></p>
+              ${m.ujumbe ? `<p style="margin-top:6px; font-size:14px; background:#fff; padding:8px; border-radius:6px; border:1px solid #e2e8f0;">"${m.ujumbe}"</p>` : ''}
+              ${m.sautiBase64 ? `<audio controls src="${m.sautiBase64}" style="width:100%; margin-top:8px; height:36px;"></audio>` : ''}
+              <button class="btn-action btn-wa" onclick="window.open('https://wa.me{simuSafi}', '_blank')">💬 Mjibu WhatsApp</button>
+            </div>
+          `;
+        });
+        msgBox.innerHTML = html;
+      });
+    };
+
+    window.badiliHaliYaMalipo = async function(uid, status) {
+      const mweziMmoja = Date.now() + (30 * 24 * 60 * 60 * 1000);
+      await updateDoc(doc(db, "maduka", uid), {
+        amelipia: status,
+        mwishoMajaribio: mweziMmoja
+      });
+      alert(status ? "Akaunti imewashwa kwa siku 30!" : "Akaunti imesitishwa.");
+    };
+  </script>
+</body>
+</html>
